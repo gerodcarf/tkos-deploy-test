@@ -1,6 +1,6 @@
 interface Env {
   DB: D1Database; LEDGER: D1Database; OAUTH_KV: KVNamespace; ASSETS: Fetcher;
-  LOGIN_TRIES: RateLimit; TOKEN_WRAP_KEY?: string; OWNER_NAME: string;
+  LOGIN_TRIES: RateLimit; TOKEN_WRAP_KEY?: string;
 }
 const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 export default {
