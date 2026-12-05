@@ -10,9 +10,6 @@
   },
   "cloudflare": {
     "bindings": {
-      "TOKEN_WRAP_KEY": {
-        "description": "Leave this blank. TKOS generates it during deploy."
-      },
       "OWNER_NAME": {
         "description": "Your first name, as your AI assistant should call you. Optional."
       }
