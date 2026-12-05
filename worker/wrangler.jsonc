@@ -1,0 +1,20 @@
+{
+  // Stand-in with the same shape as TKOS: two D1 databases with their own migrations, KV, a rate
+  // limiter, crons, static assets with Worker-first routes, vars and secrets.
+  "name": "tkos-deploy-test",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/setup", "/status"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tkos-deploy-test", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" },
+    { "binding": "LEDGER", "database_name": "tkos-deploy-test-ledger", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations-ledger" }
+  ],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" }],
+  "ratelimits": [{ "name": "LOGIN_TRIES", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "vars": { "OWNER_NAME": "" },
+  "observability": { "enabled": true }
+}
